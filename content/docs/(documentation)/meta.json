@@ -1,0 +1,5 @@
+{
+  "title": "Documentation",
+  "root": true,
+  "pages": ["---Get started---", "index", "quickstart", "concepts", "---Connect---", "claude-code", "mcp-clients", "---CLI---", "system-map", "cli", "configuration"]
+}

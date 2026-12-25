@@ -1,0 +1,56 @@
+---
+title: Other MCP clients
+description: Connection details for any client that supports HTTP servers and custom headers.
+---
+
+| Setting | Value |
+| --- | --- |
+| Address | `https://api.rendip.app/mcp` |
+| Transport | Streamable HTTP |
+| Header | `Authorization: Bearer rdp_live_...` |
+
+Many clients read a JSON file like this one. The file name and the exact field names depend on the client, so check its own documentation.
+
+```json
+{
+  "mcpServers": {
+    "rendip": {
+      "type": "http",
+      "url": "https://api.rendip.app/mcp",
+      "headers": {
+        "Authorization": "Bearer rdp_live_..."
+      }
+    }
+  }
+}
+```
+
+Do not commit a file that contains your key.
+
+<Callout title="OAuth is not available yet">
+Clients that can only sign in through OAuth, and have no place to enter a header, cannot connect for now.
+</Callout>
+
+## From Python
+
+With the `mcp` package (version 1.x):
+
+```python
+import asyncio
+import os
+
+from mcp import ClientSession
+from mcp.client.streamable_http import streamablehttp_client
+
+
+async def main():
+    headers = {"Authorization": f"Bearer {os.environ['RENDIP_API_KEY']}"}
+    async with streamablehttp_client("https://api.rendip.app/mcp", headers=headers) as (read, write, _):
+        async with ClientSession(read, write) as session:
+            await session.initialize()
+            result = await session.call_tool("search_captures", {"keyword": "pricing", "limit": 5})
+            print(result.content[0].text)
+
+
+asyncio.run(main())
+```

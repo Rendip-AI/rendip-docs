@@ -1,0 +1,18 @@
+---
+title: Decisions
+description: Open decisions and period statistics.
+---
+
+## list_open_decisions
+
+No arguments. Returns `open_decisions`, a list with `id`, `title`, `rationale` and `owner_name`.
+
+## get_wrapped_summary
+
+Closure rate, calibration, how many ideas turned into action and where the energy went.
+
+| Argument | Type | Default | Description |
+| --- | --- | --- | --- |
+| `period` | string | `12m` | `week`, `month`, `3m`, `6m` or `12m` |
+
+[`rendip digest`](/cli#rendip-digest) prints the same data, with `month` as its default.

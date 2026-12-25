@@ -1,0 +1,63 @@
+---
+title: Captures
+description: Save ideas, search them and compare them.
+---
+
+## capture_idea
+
+Saves an idea or decision and files it under a topic. Needs `full` scope. If a language model picks the topic, the call uses your token quota.
+
+| Argument | Type | Default | Description |
+| --- | --- | --- | --- |
+| `raw_content` | string | required | The text to save |
+| `source_type` | string | `research_human` | `research_claude`, `research_chatgpt` or `research_human` |
+| `author_name` | string | none | Who wrote it |
+| `source_url` | string | none | Where it came from |
+| `workspace_id` | string | none | [Which workspace](/api-reference#choosing-a-workspace) |
+
+| Result | Type | Description |
+| --- | --- | --- |
+| `id` | string | Id of the new capture |
+| `focus_area_title` | string | The topic it went into |
+| `is_new_focus_area` | boolean | Whether the topic was created now |
+| `prior_related_count` | integer | Earlier related captures |
+| `has_tension` | boolean | Whether it conflicts with an earlier capture |
+| `usage` | object | Token use, only if a language model was called |
+
+## search_captures
+
+Finds captures that contain a keyword, newest first.
+
+| Argument | Type | Default | Description |
+| --- | --- | --- | --- |
+| `keyword` | string | empty | Leave empty for the latest captures |
+| `limit` | integer | 10 | 1 to 50 |
+
+Returns `captures`, a list with `id`, `summary`, `author_name`, `source_type` and `created_at`.
+
+## get_capture
+
+| Argument | Type | Default | Description |
+| --- | --- | --- | --- |
+| `id` | string | required | From a search result |
+
+Returns `id`, `summary`, `author_name`, `created_at`, `text` (the first 4000 characters), `source_url` and `focus_area` (`id` and `title`, or null).
+
+## find_similar_captures
+
+Finds captures close in meaning. The words do not have to match.
+
+| Argument | Type | Default | Description |
+| --- | --- | --- | --- |
+| `text` | string | required | Text or topic to compare with |
+| `limit` | integer | 5 | 1 to 20 |
+
+Returns `similar`, a list with `id`, `summary`, `author_name` and `created_at`.
+
+## get_capture_conflicts
+
+| Argument | Type | Default | Description |
+| --- | --- | --- | --- |
+| `id` | string | required | The capture to check |
+
+Returns `conflicts`, a list with `id`, `author_name`, `summary`, `created_at` and `why`.

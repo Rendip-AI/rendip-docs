@@ -1,0 +1,55 @@
+---
+title: Quickstart
+description: Install the CLI, connect your account, save an idea and get it back.
+---
+
+You need Python 3.10 or newer and a [Rendip account](https://rendip.app).
+
+<Steps>
+<Step>
+
+### Install
+
+```bash
+pipx install rendip
+```
+
+`pip install rendip` works too.
+
+</Step>
+<Step>
+
+### Connect your account
+
+```bash
+rendip login
+```
+
+The terminal prints a page address and a code. Open the page, sign in, type the code and approve. The code is valid for 5 minutes.
+
+</Step>
+<Step>
+
+### Save something
+
+```bash
+rendip capture "We keep sessions in Postgres, Redis was one more thing to run"
+```
+
+Rendip files it under a topic and tells you which one. If nothing fits, it starts a new topic.
+
+</Step>
+<Step>
+
+### Get it back
+
+```bash
+rendip recall "sessions"
+```
+
+You get a summary built from your own captures, repeated topics and open decisions. Summaries count against your plan's token quota.
+
+</Step>
+</Steps>
+
+Next, [connect Claude Code](/claude-code) so your agent can do the same.

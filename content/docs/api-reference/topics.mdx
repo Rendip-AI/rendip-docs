@@ -1,0 +1,27 @@
+---
+title: Topics
+description: Look at your topics and how you return to them.
+---
+
+## get_graph_summary
+
+No arguments. Returns `clusters`, a list with `id`, `title` and `idea_count`, and `total_ideas`.
+
+## get_focus_area
+
+Send `id` or `title`. If you send both, `id` is used.
+
+| Argument | Type | Description |
+| --- | --- | --- |
+| `id` | string | From `get_graph_summary` |
+| `title` | string | The name or a part of it. If several match, the most recently updated one is returned. |
+
+Returns `id`, `title`, `description`, `idea_count` and `recent_ideas`, the last 10 captures with `id`, `summary`, `author_name` and `created_at`.
+
+## get_repeat_patterns
+
+No arguments. Returns `patterns`, a list with `author_name`, `focus_area_title`, `repeat_count` and `span_days`.
+
+## get_forgotten_topics
+
+No arguments. Returns `forgotten_topics`, a list of topics that were once busy and have not been touched for a long time.

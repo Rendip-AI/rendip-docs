@@ -1,0 +1,66 @@
+---
+title: Documents
+description: Upload files, search inside them and ask questions about them.
+---
+
+A typical order is `add_document`, then `search_documents` or `ask_documents`. Uploading and searching use no tokens.
+
+## add_document
+
+Needs `full` scope.
+
+| Argument | Type | Default | Description |
+| --- | --- | --- | --- |
+| `filename` | string | required | Name with extension |
+| `content_base64` | string | required | The file, base64 encoded |
+| `source` | string | `mcp` | `mcp` or `cli` |
+| `workspace_id` | string | none | [Which workspace](/api-reference#choosing-a-workspace) |
+
+Returns the document's record. Processing continues in the background; the file is searchable when its `status` in `list_documents` is `indexed`. `needs_ocr` means the file has no text layer, such as a scanned PDF, and cannot be read yet. `failed` means it could not be processed.
+
+## document_formats
+
+No arguments. Returns `formats`, a list with `name`, `mime_types` and `extensions`, and `max_bytes`, the largest accepted file. PDF, Word, Excel, CSV and plain text are accepted. Ask this tool for the limit instead of hard-coding it.
+
+## list_documents
+
+| Argument | Type | Default | Description |
+| --- | --- | --- | --- |
+| `limit` | integer | 20 | 1 to 50 |
+
+Returns `documents`, a list with `id`, `name`, `status`, `mime`, `page_count`, `token_count`, `outline` (up to 8 headings), `tables` (sheet names) and `created_at`.
+
+## search_documents
+
+| Argument | Type | Default | Description |
+| --- | --- | --- | --- |
+| `query` | string | required | Words to find, up to 500 characters |
+| `document_id` | string | none | Search one file only |
+| `limit` | integer | 6 | 1 to 20 |
+
+Returns `results`, a list with `document_id`, `document_name`, `chunk`, `location` (such as a page or a cell range), `text` and `token_count`.
+
+## read_document
+
+Reads a file in order, about 4000 tokens at a time.
+
+| Argument | Type | Default | Description |
+| --- | --- | --- | --- |
+| `document_id` | string | required | |
+| `start_chunk` | integer | 0 | Where to start |
+| `page` | integer | none | One page only, for PDF files |
+
+Returns `document_id`, `name`, `status`, `chunks`, `next_chunk` and `token_count`. To continue, call it again with `start_chunk` set to `next_chunk`. When `next_chunk` is null, you have reached the end.
+
+## ask_documents
+
+Answers a question and names the file and place each answer came from. Uses your token quota.
+
+| Argument | Type | Default | Description |
+| --- | --- | --- | --- |
+| `question` | string | required | |
+| `document_ids` | list of strings | required | |
+| `locale` | string | `tr` | Language of the answer. Send `en` for English. |
+| `workspace_id` | string | none | [Which workspace](/api-reference#choosing-a-workspace) |
+
+Returns `answer`, `all_ready`, `excerpts`, `context_tokens`, `unavailable` (files that were not ready) and `usage`. If no language model is available, `answer` is null and `notice` is `llm_unavailable`.

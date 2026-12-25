@@ -1,0 +1,26 @@
+---
+title: Errors
+description: What can go wrong and what to do.
+---
+
+## 401 Unauthorized
+
+The key is missing, wrong, revoked or expired. The request never reaches a tool. The body is JSON with an `error` text, currently in Turkish.
+
+Run `rendip logout` and `rendip login` to get a new key.
+
+## Tool errors
+
+When the request is accepted but the tool cannot run, you get a normal MCP result marked as an error. The usual reasons:
+
+| Reason | What to do |
+| --- | --- |
+| The key is `read_only` and the tool writes | Use a key with [`full` scope](/api-reference/authentication#scopes) |
+| The account has several workspaces | Send [`workspace_id`](/api-reference#choosing-a-workspace) |
+| The workspace is not in this account | Check the id |
+| An argument is missing or out of range | Check the tool's page |
+| The token quota is used up | Use `recall_cluster` with `mode: "raw"`, which is free |
+
+## Not found
+
+`get_capture`, `get_capture_conflicts` and `get_focus_area` do not fail when the item does not exist. They return an object with an `error` field, so check for it.

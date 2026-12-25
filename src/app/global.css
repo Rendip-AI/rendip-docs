@@ -1,0 +1,23 @@
+@import 'tailwindcss';
+@import 'fumadocs-ui/css/neutral.css';
+@import 'fumadocs-ui/css/preset.css';
+
+html {
+  scrollbar-gutter: stable;
+}
+
+html > body[data-scroll-locked] {
+  margin-right: 0px !important;
+  --removed-body-scroll-bar-size: 0px !important;
+}
+
+/* Rendip accent, same values as --color-mk-accent in the dashboard. */
+:root {
+  --color-fd-primary: #c4482a;
+  --color-fd-ring: #d9532f;
+}
+
+.dark {
+  --color-fd-primary: #ff7f61;
+  --color-fd-ring: #ff7f61;
+}

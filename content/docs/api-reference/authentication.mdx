@@ -1,0 +1,29 @@
+---
+title: Authentication
+description: API keys, scopes and expiry.
+---
+
+Send your API key with every request:
+
+```http
+Authorization: Bearer rdp_live_...
+```
+
+## Get a key
+
+Run [`rendip login`](/cli#rendip-login) and approve in the browser. The key is saved in `~/.rendip/config.json`. It is valid for 90 days.
+
+## Scopes
+
+| Scope | Can do |
+| --- | --- |
+| `read_only` | All tools except the two below |
+| `full` | Also `capture_idea` and `add_document` |
+
+A key from `rendip login` gets its scope from your role: owners and admins get `full`, everyone else gets `read_only`.
+
+A key reads the data of the whole account it belongs to, not just your own captures. Keep it out of repositories and shared files.
+
+## Revoke a key
+
+Owners and admins can revoke keys in the dashboard settings, under API keys. The key stops working at once.

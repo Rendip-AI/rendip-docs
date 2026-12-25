@@ -1,0 +1,25 @@
+---
+title: Recall
+description: Collect everything you have on a topic in one call.
+---
+
+## recall_cluster
+
+Gathers up to 20 matching captures, plus the repeat patterns and open decisions in the workspace. It adds nothing of its own; the summary comes from your history.
+
+| Argument | Type | Default | Description |
+| --- | --- | --- | --- |
+| `topic` | string | required | Matched as a keyword |
+| `mode` | string | `summarized` | `summarized` or `raw` |
+| `workspace_id` | string | none | [Which workspace](/api-reference#choosing-a-workspace) |
+
+`summarized` calls a language model and uses your token quota. `raw` is free, and usually enough when the caller is an agent that can read the pieces itself.
+
+| Result | Type | Description |
+| --- | --- | --- |
+| `topic` | string | What you asked for |
+| `synthesized` | boolean | Whether there is a summary |
+| `summary` | string | Only when `synthesized` is true |
+| `note` | string or null | Why there is no summary |
+| `raw` | object | `captures`, `repeat_patterns` and `open_decisions` |
+| `usage` | object | Token use, only if a language model was called |

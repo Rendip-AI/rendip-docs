@@ -1,0 +1,20 @@
+---
+title: Configuration
+description: Files and environment variables the CLI uses.
+---
+
+## Files
+
+| File | Content |
+| --- | --- |
+| `~/.rendip/config.json` | Your API key and the server address. Treat it like a password. |
+| `~/.rendip/settings.json` | The language you chose. |
+
+## Environment variables
+
+| Variable | Effect |
+| --- | --- |
+| `RENDIP_API_URL` | Server address. Takes priority over the saved one. |
+| `RENDIP_NO_UPDATE_CHECK` | Set to `1` to stop checking PyPI for a newer version. |
+
+The CLI never updates itself. When a newer version exists it prints the command to run.

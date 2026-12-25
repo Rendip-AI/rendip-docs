@@ -1,0 +1,82 @@
+---
+title: Commands
+description: All commands in rendip 0.1.0.
+---
+
+| Command | What it does | Account |
+| --- | --- | --- |
+| [`rendip map`](#rendip-map) | Maps a repository | Not needed |
+| [`rendip login`](#rendip-login) | Connects your account | |
+| [`rendip logout`](#rendip-logout) | Deletes the key on this machine | |
+| [`rendip whoami`](#rendip-whoami) | Shows the connected account | Needed |
+| [`rendip capture`](#rendip-capture) | Saves an idea or decision | Needed |
+| [`rendip recall`](#rendip-recall) | Summarizes what you have on a topic | Needed |
+| [`rendip digest`](#rendip-digest) | Statistics for a period | Needed |
+| [`rendip lang`](#rendip-lang) | Changes the language | Not needed |
+
+## rendip map
+
+```bash
+rendip map [path] [--out <folder>]
+```
+
+`path` defaults to the current folder and `--out` to `<path>/.rendip`. See [Map a repository](/system-map).
+
+## rendip login
+
+```bash
+rendip login [--key <key>] [--api-url <address>]
+```
+
+Without options it starts the browser approval. Use `--key` if you already have a key.
+
+## rendip logout
+
+Deletes the key from this machine. The key itself stays valid until it expires or you [revoke it](/api-reference/authentication#revoke-a-key).
+
+## rendip whoami
+
+Prints the account name and plan.
+
+## rendip capture
+
+```bash
+rendip capture "<text>"
+```
+
+Prints the topic it was filed under:
+
+```text
+Saved -> <topic> (added to an existing focus area)
+  You've returned to this topic <count> times before.
+```
+
+The second line appears only when there are earlier related captures. Needs a key with [`full` scope](/api-reference/authentication#scopes).
+
+## rendip recall
+
+```bash
+rendip recall "<topic>"
+```
+
+Prints a summary of your captures, repeated topics and open decisions. Uses your plan's token quota.
+
+## rendip digest
+
+```bash
+rendip digest [--period week|month|3m|6m|12m]
+```
+
+Prints statistics for the period as JSON. The default is `month`.
+
+## rendip lang
+
+```bash
+rendip lang [en|tr]
+```
+
+Without a code it lists the available languages. The help text of the commands is in Turkish in this version, whichever language you choose.
+
+## Interactive mode
+
+Run `rendip` with no command. Text you type is searched in your history. `/help` lists the commands, Tab completes them and `exit` quits.

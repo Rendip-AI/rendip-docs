@@ -1,0 +1,47 @@
+---
+title: Map a repository
+description: See the services, data stores and endpoints in a repository, and what changed since last time.
+---
+
+`rendip map` reads your code and lists what it finds: services and apps, data stores, external providers, endpoints, pages, tables, metrics, scheduled jobs and the names of environment variables.
+
+It runs on your machine. It needs no account, calls no language model and does not upload your code. Only the names of environment variables are recorded, not their values.
+
+```bash
+cd your-repo
+rendip map
+```
+
+This is the output for a small sample with a FastAPI backend and a Next.js app:
+
+```text
+System map: 2 units, 3 external dependencies, 3 connections
+  ■ api                    FastAPI · 2 routes · 1 tables
+  ■ web                    Next.js · 2 pages
+  ○ Anthropic API          ← api
+  ○ PostgreSQL             ← api
+  ○ Redis                  ← api
+  Inventory: 2 endpoints, 2 pages, 1 tables, 0 metrics, 0 scheduled jobs, 2 env var names
+First map -- the next run will show what changed.
+```
+
+## See what changed
+
+Run it again after a change. Here the Redis client was removed from the same sample:
+
+```text
+Since the previous map:
+  - store-redis
+  - api--store-redis
+  ~ api: env_keys 2→1
+  - [env_keys] api:REDIS_URL
+```
+
+## Files it writes
+
+| File | Content |
+| --- | --- |
+| `.rendip/system-map.json` | The map. The next run compares against it. |
+| `.rendip/system-map.archify.json` | The same map in the format Archify reads. |
+
+Use `--out <folder>` to write somewhere else. You will probably want `.rendip/` in your `.gitignore`.

@@ -1,0 +1,44 @@
+---
+title: Introduction
+description: Rendip's public API is an MCP server. This section lists every tool it offers.
+---
+
+Rendip can be called by programs and AI agents through one address, using the [Model Context Protocol](https://modelcontextprotocol.io) over Streamable HTTP:
+
+```text
+https://api.rendip.app/mcp
+```
+
+There is no public REST API yet. The dashboard uses its own endpoints, which can change without notice.
+
+To connect, see [Claude Code](/claude-code) or [other MCP clients](/mcp-clients).
+
+## Tools
+
+| Tool | What it does | Writes | Uses token quota |
+| --- | --- | --- | --- |
+| [`capture_idea`](/api-reference/captures#capture_idea) | Saves an idea or decision | Yes | When a language model files it |
+| [`search_captures`](/api-reference/captures#search_captures) | Keyword search | | |
+| [`get_capture`](/api-reference/captures#get_capture) | Full text of one capture | | |
+| [`find_similar_captures`](/api-reference/captures#find_similar_captures) | Search by meaning | | |
+| [`get_capture_conflicts`](/api-reference/captures#get_capture_conflicts) | Captures that disagree with one | | |
+| [`get_graph_summary`](/api-reference/topics#get_graph_summary) | All topics with their size | | |
+| [`get_focus_area`](/api-reference/topics#get_focus_area) | One topic and its latest ideas | | |
+| [`get_repeat_patterns`](/api-reference/topics#get_repeat_patterns) | Topics someone keeps returning to | | |
+| [`get_forgotten_topics`](/api-reference/topics#get_forgotten_topics) | Topics left alone for long | | |
+| [`list_open_decisions`](/api-reference/decisions#list_open_decisions) | Decisions without an outcome | | |
+| [`get_wrapped_summary`](/api-reference/decisions#get_wrapped_summary) | Statistics for a period | | |
+| [`recall_cluster`](/api-reference/recall#recall_cluster) | Everything on a topic, summarized | | With `summarized` |
+| [`add_document`](/api-reference/documents#add_document) | Uploads a file | Yes | |
+| [`document_formats`](/api-reference/documents#document_formats) | Accepted formats and size limit | | |
+| [`list_documents`](/api-reference/documents#list_documents) | Uploaded files | | |
+| [`search_documents`](/api-reference/documents#search_documents) | Searches inside files | | |
+| [`read_document`](/api-reference/documents#read_document) | Reads a file in order | | |
+| [`ask_documents`](/api-reference/documents#ask_documents) | Answers a question about files | | Yes |
+| [`whoami`](/api-reference/account#whoami) | Account name and plan | | |
+
+No tool edits or deletes existing data.
+
+## Choosing a workspace
+
+Every tool except `whoami` and `document_formats` accepts an optional `workspace_id`. With one workspace you can leave it out. With more than one the call fails, and the error lists your workspaces as `id=name` so you can pick one.

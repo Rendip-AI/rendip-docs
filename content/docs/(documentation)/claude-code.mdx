@@ -1,0 +1,52 @@
+---
+title: Claude Code
+description: Let Claude Code search your Rendip history and save to it.
+---
+
+<Steps>
+<Step>
+
+### Get an API key
+
+Run `rendip login`. The key is saved in `~/.rendip/config.json` as `api_key`. It starts with `rdp_live_`.
+
+</Step>
+<Step>
+
+### Add the server
+
+```bash
+export RENDIP_API_KEY="rdp_live_..."
+
+claude mcp add --transport http --scope user rendip https://api.rendip.app/mcp \
+  --header "Authorization: Bearer $RENDIP_API_KEY"
+```
+
+`--scope user` makes it available in all your projects. Claude Code stores the key in your own settings, not in the repository.
+
+</Step>
+<Step>
+
+### Check it
+
+Run `/mcp` in Claude Code. `rendip` should be listed as connected. Then ask:
+
+```text
+Which decisions are still open in Rendip?
+```
+
+</Step>
+</Steps>
+
+## Things to ask
+
+- "What did I write about pricing in Rendip?"
+- "Which topics did I leave unfinished?"
+- "Is there anything in Rendip that conflicts with this idea?"
+- "Save this decision to Rendip."
+
+Saving needs a key with [`full` scope](/api-reference/authentication#scopes).
+
+<Callout type="warn" title="Keys expire">
+A key from `rendip login` is valid for 90 days. When it expires, run `rendip logout` and `rendip login`, then remove the server with `claude mcp remove rendip` and add it again with the new key.
+</Callout>
