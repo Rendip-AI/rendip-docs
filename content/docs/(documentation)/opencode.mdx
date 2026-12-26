@@ -1,0 +1,45 @@
+---
+title: OpenCode
+description: Let OpenCode search your Rendip history and save to it.
+icon: opencode
+---
+
+<Steps>
+<Step>
+
+### Get an API key
+
+Run `rendip login`. The key is saved in `~/.rendip/config.json` as `api_key`. Put it in an environment variable, so it stays out of your config files:
+
+```bash
+export RENDIP_API_KEY="rdp_live_..."
+```
+
+</Step>
+<Step>
+
+### Add the server
+
+```bash
+opencode mcp add rendip --global \
+  --url https://api.rendip.app/mcp \
+  --header 'Authorization=Bearer {env:RENDIP_API_KEY}'
+```
+
+Keep the single quotes. OpenCode reads the key from the variable when it connects, so set it in your shell profile.
+
+</Step>
+<Step>
+
+### Check it
+
+Run `opencode mcp list`. `rendip` should show as connected. Then ask:
+
+```text
+Which decisions are still open in Rendip?
+```
+
+</Step>
+</Steps>
+
+Saving needs a key with [`full` scope](/api-reference/authentication#scopes). A key from `rendip login` is valid for 90 days.

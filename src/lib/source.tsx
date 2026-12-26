@@ -1,4 +1,5 @@
 import { llms, loader } from 'fumadocs-core/source';
+import { Icon } from '@/components/icon';
 import { docsRoute } from './shared';
 import { defineDocs } from 'fumadocs-mdx/macro';
 import { metaSchema, pageSchema } from 'fumadocs-core/source/schema';
@@ -16,6 +17,7 @@ const docs = defineDocs({
 // See https://fumadocs.dev/docs/headless/source-api for more info
 export const source = loader(docs.toFumadocsSource(), {
   baseUrl: docsRoute,
+  icon: (name) => (name ? <Icon name={name} /> : undefined),
 });
 
 export const docsLlms = llms(source, {

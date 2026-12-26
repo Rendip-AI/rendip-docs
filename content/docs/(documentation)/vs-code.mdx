@@ -1,0 +1,57 @@
+---
+title: VS Code
+description: Let VS Code search your Rendip history and save to it.
+icon: vscode
+---
+
+<Steps>
+<Step>
+
+### Get an API key
+
+Run `rendip login`. The key is saved in `~/.rendip/config.json` as `api_key`. It starts with `rdp_live_`.
+
+</Step>
+<Step>
+
+### Add the server
+
+Create this file in your project. VS Code asks for the key when the server first starts, so the file holds no secret.
+
+```json title=".vscode/mcp.json"
+{
+  "inputs": [
+    {
+      "type": "promptString",
+      "id": "rendip-key",
+      "description": "Rendip API key",
+      "password": true
+    }
+  ],
+  "servers": {
+    "rendip": {
+      "type": "http",
+      "url": "https://api.rendip.app/mcp",
+      "headers": {
+        "Authorization": "Bearer ${input:rendip-key}"
+      }
+    }
+  }
+}
+```
+
+</Step>
+<Step>
+
+### Check it
+
+Run **MCP: List Servers** from the Command Palette and start `rendip`. Then ask:
+
+```text
+Which decisions are still open in Rendip?
+```
+
+</Step>
+</Steps>
+
+Saving needs a key with [`full` scope](/api-reference/authentication#scopes). A key from `rendip login` is valid for 90 days.

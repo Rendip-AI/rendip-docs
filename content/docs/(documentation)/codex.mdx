@@ -1,0 +1,47 @@
+---
+title: Codex
+description: Let Codex search your Rendip history and save to it.
+icon: openai
+---
+
+<Steps>
+<Step>
+
+### Get an API key
+
+Run `rendip login`. The key is saved in `~/.rendip/config.json` as `api_key`. Put it in an environment variable, so it stays out of your config files:
+
+```bash
+export RENDIP_API_KEY="rdp_live_..."
+```
+
+</Step>
+<Step>
+
+### Add the server
+
+Add this to your Codex config:
+
+```toml title="~/.codex/config.toml"
+[mcp_servers.rendip]
+url = "https://api.rendip.app/mcp"
+bearer_token_env_var = "RENDIP_API_KEY"
+```
+
+Codex reads the key from the variable each time it starts, so set it in your shell profile.
+
+</Step>
+<Step>
+
+### Check it
+
+Run `codex mcp list`, or `/mcp` inside Codex. `rendip` should be listed. Then ask:
+
+```text
+Which decisions are still open in Rendip?
+```
+
+</Step>
+</Steps>
+
+Saving needs a key with [`full` scope](/api-reference/authentication#scopes). A key from `rendip login` is valid for 90 days.

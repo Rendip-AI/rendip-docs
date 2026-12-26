@@ -11,13 +11,29 @@ html > body[data-scroll-locked] {
   --removed-body-scroll-bar-size: 0px !important;
 }
 
-/* Rendip accent, same values as --color-mk-accent in the dashboard. */
-:root {
+@theme inline {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+/* Same values as the --color-mk-* tokens on rendip.app. The accent is darker here so small text stays readable. */
+:root:not(.dark) {
+  --color-fd-background: #ffffff;
+  --color-fd-foreground: #1c1d1f;
+  --color-fd-muted: #fafafb;
+  --color-fd-muted-foreground: #505967;
+  --color-fd-card: #ffffff;
+  --color-fd-card-foreground: #1c1d1f;
+  --color-fd-secondary: #fafafb;
+  --color-fd-secondary-foreground: #1c1d1f;
+  --color-fd-border: #e4e7ec;
   --color-fd-primary: #c4482a;
   --color-fd-ring: #d9532f;
 }
 
 .dark {
+  --color-fd-background: #101010;
+  --color-fd-card: #161617;
   --color-fd-primary: #ff7f61;
   --color-fd-ring: #ff7f61;
 }

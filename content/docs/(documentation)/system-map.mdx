@@ -1,6 +1,7 @@
 ---
 title: Map a repository
 description: See the services, data stores and endpoints in a repository, and what changed since last time.
+icon: map
 ---
 
 `rendip map` reads your code and lists what it finds: services and apps, data stores, external providers, endpoints, pages, tables, metrics, scheduled jobs and the names of environment variables.
@@ -24,6 +25,55 @@ System map: 2 units, 3 external dependencies, 3 connections
   Inventory: 2 endpoints, 2 pages, 1 tables, 0 metrics, 0 scheduled jobs, 2 env var names
 First map -- the next run will show what changed.
 ```
+
+## What it recognizes
+
+It looks for traces in your code and config: an import, an API address, a connection string or a Docker image. A variable name such as `REDIS_URL` is not enough on its own.
+
+<TechList>
+  <TechRow label="Services and apps">
+    <Tech icon="fastapi" name="FastAPI" />
+    <Tech icon="nextdotjs" name="Next.js" />
+    <Tech icon="express" name="Express" />
+    <Tech icon="fastify" name="Fastify" />
+    <Tech icon="hono" name="Hono" />
+    <Tech icon="nestjs" name="NestJS" />
+    <Tech icon="googlechrome" name="Chrome extensions" />
+    <Tech icon="python" name="Python CLIs" />
+  </TechRow>
+  <TechRow label="Data stores">
+    <Tech icon="postgresql" name="PostgreSQL" />
+    <Tech icon="sqlite" name="SQLite" />
+    <Tech icon="redis" name="Redis" />
+    <Tech icon="mongodb" name="MongoDB" />
+    <Tech icon="cloudflare" name="Cloudflare R2" />
+    <Tech icon="cloud" name="AWS S3" />
+  </TechRow>
+  <TechRow label="Queues">
+    <Tech icon="celery" name="Celery" />
+    <Tech icon="queue" name="BullMQ" />
+    <Tech icon="rabbitmq" name="RabbitMQ" />
+    <Tech icon="apachekafka" name="Kafka" />
+  </TechRow>
+  <TechRow label="Models">
+    <Tech icon="anthropic" name="Anthropic" />
+    <Tech icon="openai" name="OpenAI" />
+    <Tech icon="cloud" name="AWS Bedrock" />
+    <Tech icon="agent" name="Voyage AI" />
+  </TechRow>
+  <TechRow label="Payments and mail">
+    <Tech icon="stripe" name="Stripe" />
+    <Tech icon="paddle" name="Paddle" />
+    <Tech icon="resend" name="Resend" />
+    <Tech icon="mail" name="SMTP" />
+  </TechRow>
+  <TechRow label="Operations">
+    <Tech icon="sentry" name="Sentry" />
+    <Tech icon="prometheus" name="Prometheus" />
+    <Tech icon="grafana" name="Grafana" />
+    <Tech icon="nginx" name="Nginx" />
+  </TechRow>
+</TechList>
 
 ## See what changed
 

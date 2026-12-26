@@ -1,0 +1,54 @@
+---
+title: Cursor
+description: Let Cursor search your Rendip history and save to it.
+icon: cursor
+---
+
+<Steps>
+<Step>
+
+### Get an API key
+
+Run `rendip login`. The key is saved in `~/.rendip/config.json` as `api_key`. Put it in an environment variable, so it stays out of your config files:
+
+```bash
+export RENDIP_API_KEY="rdp_live_..."
+```
+
+</Step>
+<Step>
+
+### Add the server
+
+Add this to the global config. For one project only, use `.cursor/mcp.json` in that project.
+
+```json title="~/.cursor/mcp.json"
+{
+  "mcpServers": {
+    "rendip": {
+      "url": "https://api.rendip.app/mcp",
+      "headers": {
+        "Authorization": "Bearer ${env:RENDIP_API_KEY}"
+      }
+    }
+  }
+}
+```
+
+Cursor's own documentation now calls its agent Grok Build. The `grok` terminal app reads the same file.
+
+</Step>
+<Step>
+
+### Check it
+
+Restart Cursor from a shell where `RENDIP_API_KEY` is set. Then ask:
+
+```text
+Which decisions are still open in Rendip?
+```
+
+</Step>
+</Steps>
+
+Saving needs a key with [`full` scope](/api-reference/authentication#scopes). A key from `rendip login` is valid for 90 days.

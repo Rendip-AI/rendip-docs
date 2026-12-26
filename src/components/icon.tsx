@@ -1,0 +1,74 @@
+import {
+  Bot,
+  CircleX,
+  Cloud,
+  FileText,
+  History,
+  KeyRound,
+  Layers,
+  LayoutDashboard,
+  Lightbulb,
+  Mail,
+  Map,
+  Plug,
+  Rocket,
+  Scale,
+  Settings2,
+  Shapes,
+  SquareTerminal,
+  User,
+  Waypoints,
+  Zap,
+  type LucideIcon,
+} from 'lucide-react';
+import type { ComponentType, SVGProps } from 'react';
+import { brands, type Brand } from '@/lib/brands';
+import { OpenAILogo, VSCodeLogo } from './brand-logos';
+
+const symbols: Record<string, LucideIcon> = {
+  account: User,
+  agent: Bot,
+  captures: Lightbulb,
+  changelog: Rocket,
+  cloud: Cloud,
+  concepts: Shapes,
+  connect: Plug,
+  dashboard: LayoutDashboard,
+  decisions: Scale,
+  documents: FileText,
+  errors: CircleX,
+  key: KeyRound,
+  mail: Mail,
+  map: Map,
+  queue: Layers,
+  recall: History,
+  settings: Settings2,
+  start: Zap,
+  terminal: SquareTerminal,
+  topics: Waypoints,
+};
+
+const logos: Record<string, ComponentType<SVGProps<SVGSVGElement>>> = {
+  openai: OpenAILogo,
+  vscode: VSCodeLogo,
+};
+
+const brandPaths: Record<string, Brand> = brands;
+
+/** A symbol (`map`) or a company logo (`redis`). An unknown name fails the build. */
+export function Icon({ name, className }: { name: string; className?: string }) {
+  const Symbol = symbols[name];
+  if (Symbol) return <Symbol aria-hidden className={className} />;
+
+  const Logo = logos[name];
+  if (Logo) return <Logo aria-hidden className={className} />;
+
+  const brand = brandPaths[name];
+  if (!brand) throw new Error(`Unknown icon: ${name}`);
+
+  return (
+    <svg aria-hidden viewBox="0 0 24 24" fill={brand.color ?? 'currentColor'} className={className}>
+      <path d={brand.path} />
+    </svg>
+  );
+}

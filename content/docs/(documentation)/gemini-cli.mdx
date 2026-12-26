@@ -1,0 +1,45 @@
+---
+title: Gemini CLI
+description: Let Gemini CLI search your Rendip history and save to it.
+icon: googlegemini
+---
+
+<Steps>
+<Step>
+
+### Get an API key
+
+Run `rendip login`. The key is saved in `~/.rendip/config.json` as `api_key`. Put it in an environment variable, so it stays out of your config files:
+
+```bash
+export RENDIP_API_KEY="rdp_live_..."
+```
+
+</Step>
+<Step>
+
+### Add the server
+
+```bash
+gemini mcp add --transport http --scope user \
+  --header "Authorization: Bearer $RENDIP_API_KEY" \
+  rendip https://api.rendip.app/mcp
+```
+
+`--scope user` makes it available in all your projects. Your shell fills in the key, so it ends up in `~/.gemini/settings.json`. Treat that file like a password.
+
+</Step>
+<Step>
+
+### Check it
+
+Run `/mcp` in Gemini CLI. `rendip` should be listed with its tools. Then ask:
+
+```text
+Which decisions are still open in Rendip?
+```
+
+</Step>
+</Steps>
+
+Saving needs a key with [`full` scope](/api-reference/authentication#scopes). A key from `rendip login` is valid for 90 days.
