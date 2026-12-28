@@ -1,0 +1,5 @@
+{
+  "title": "rendip-walpole",
+  "root": true,
+  "pages": ["---Get started---", "rendip-walpole", "system-map", "---Reference---", "cli", "configuration"]
+}

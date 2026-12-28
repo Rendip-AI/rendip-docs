@@ -1,5 +1,5 @@
 {
   "title": "Documentation",
   "root": true,
-  "pages": ["---Get started---", "index", "quickstart", "concepts", "---Connect---", "claude-code", "codex", "cursor", "vs-code", "gemini-cli", "opencode", "mcp-clients", "---CLI---", "rendip-walpole", "system-map", "cli", "configuration"]
+  "pages": ["---Get started---", "index", "quickstart", "concepts", "---Connect---", "claude-code", "codex", "cursor", "vs-code", "gemini-cli", "opencode", "mcp-clients"]
 }
