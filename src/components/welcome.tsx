@@ -23,17 +23,17 @@ export function Welcome({ description }: { description?: string }) {
         ) : null}
         <div className="mt-8 flex flex-wrap gap-3 text-sm font-medium">
           <Link
-            href="/quickstart"
+            href="/factory"
             className="inline-flex items-center gap-2 rounded-lg bg-fd-primary px-4 py-2.5 text-fd-primary-foreground transition-opacity hover:opacity-90"
           >
-            Quickstart
+            See the factory
             <ArrowRight aria-hidden className="size-4" />
           </Link>
           <Link
-            href="/rendip-walpole"
+            href="/quickstart"
             className="inline-flex items-center rounded-lg border bg-fd-background px-4 py-2.5 transition-colors hover:bg-fd-accent"
           >
-            Meet rendip-walpole
+            Install the CLI
           </Link>
         </div>
       </div>

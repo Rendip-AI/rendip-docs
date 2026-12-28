@@ -1,0 +1,26 @@
+---
+title: Projects and agents
+description: What the factory needs on your computer, and what leaves it.
+icon: settings
+---
+
+## A project
+
+A project is a folder on your computer. A goal needs Git history in it, because each agent works in its own copy. A [task](/factory#goal-or-task) also runs in a folder without Git. The agent then edits your files directly.
+
+## An agent
+
+You connect your own Claude or Codex account. The work counts against that account, and several agents at once use it up faster than one.
+
+## What leaves your computer
+
+| | Where it goes |
+| --- | --- |
+| Your code | Stays in the project folder and its copies. The agent sends the parts it reads to its own provider, as it does in the terminal. |
+| The goal, the plan and the decisions | To the same provider, as part of the conversation. |
+| Pull requests | To GitHub, if you asked for them. |
+| Usage data | None is collected by the app. |
+
+## Built on T3 Code
+
+The factory is built on [T3 Code](https://github.com/pingdotgg/t3code), an open source app for coding agents. Conversations, worktrees and the review screen come from there. Goals, the map, the decision list and the notice about shared files are ours.

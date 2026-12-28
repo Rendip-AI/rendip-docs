@@ -1,0 +1,33 @@
+---
+title: The lead agent and its pieces
+description: Who does what, and where you step in.
+icon: agent
+---
+
+## The lead agent
+
+The lead is the only agent you need to talk to. It reads the code, writes the plan, starts the other agents and passes your answers on. It is told not to change project files itself.
+
+Write to it at any time. If it is busy, it reads your message between two steps.
+
+## Pieces
+
+A piece is a part of the goal that can be reviewed and merged on its own. One agent does it, in a separate Git worktree and on its own branch, so agents never write over each other or over the files you have open.
+
+The agent of a piece does not see your conversation with the lead. The lead writes down for it what to change, how to check it and which decisions it has to follow.
+
+## What each state means
+
+| State | Meaning |
+| --- | --- |
+| **Not started** | In the plan, no agent yet |
+| **Working** | An agent is on it |
+| **On you** | It asks for permission, has a question or has failed |
+| **Ready to review** | The agent has finished and nobody has reviewed the work yet |
+| **Done** | Its pull request is merged or closed, or you closed the goal |
+
+A goal shows the most urgent state among its pieces. One waiting agent is enough to put the whole goal **On you**.
+
+## Talk to one agent
+
+Select a piece to open its conversation and write there. Tell the lead too if your message changes something for the others.

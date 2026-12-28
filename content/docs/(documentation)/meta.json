@@ -1,5 +1,18 @@
 {
-  "title": "Documentation",
+  "title": "Memory",
   "root": true,
-  "pages": ["---Get started---", "index", "quickstart", "concepts", "---Connect---", "claude-code", "codex", "cursor", "vs-code", "gemini-cli", "opencode", "mcp-clients"]
+  "pages": [
+    "---Get started---",
+    "memory",
+    "quickstart",
+    "concepts",
+    "---Connect---",
+    "claude-code",
+    "codex",
+    "cursor",
+    "vs-code",
+    "gemini-cli",
+    "opencode",
+    "mcp-clients"
+  ]
 }

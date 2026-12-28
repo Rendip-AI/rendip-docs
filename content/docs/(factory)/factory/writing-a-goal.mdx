@@ -1,0 +1,44 @@
+---
+title: Writing a goal
+description: The clearer the end, the better the plan.
+icon: captures
+---
+
+## Say where you want to end up
+
+Describe the result, not the steps. The lead agent finds the steps by reading your code.
+
+| Instead of | Write |
+| --- | --- |
+| Refactor the auth code | Every login goes through one function, and the old three are gone |
+| Improve the tests | Each payment error has a test that fails without the fix |
+| Look into React 19 | The app runs on React 19 with no deprecated calls left |
+
+## Make every check something you can look up
+
+**Done when** is the list the lead works towards. Write checks that are either true or not.
+
+```text
+The build and the tests pass
+No file imports the old client
+The README names the new one
+```
+
+The lead tells you at the end what it could not check.
+
+## Start from an example
+
+The form has three starting texts. Fill in the parts in brackets.
+
+- **Upgrade a library** and fix what breaks.
+- **Move to something new** and remove the old one.
+- **Fix one kind of bug** everywhere it appears.
+
+## Two choices
+
+| Choice | On | Off |
+| --- | --- | --- |
+| **Show me the plan first** | The lead stops after the plan and waits for you | The lead starts the agents without asking |
+| **Open draft pull requests** | Each agent opens a draft, if the repository has a remote | The changes stay on local branches |
+
+Both are on when you open the form.
