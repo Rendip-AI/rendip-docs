@@ -7,7 +7,8 @@ import { metaSchema, pageSchema } from 'fumadocs-core/source/schema';
 const docs = defineDocs({
   dir: 'content/docs',
   docs: {
-    schema: pageSchema,
+    // The menu shows `title`; a page can use a longer `heading` for itself.
+    schema: pageSchema.extend({ heading: pageSchema.shape.description }),
   },
   meta: {
     schema: metaSchema,
@@ -21,7 +22,7 @@ export const source = loader(docs.toFumadocsSource(), {
 });
 
 export const docsLlms = llms(source, {
-  renderPage: async (page) => `# ${page.data.title} (${page.url})
+  renderPage: async (page) => `# ${page.data.heading ?? page.data.title} (${page.url})
 
 ${page.data.description ?? ''}
 

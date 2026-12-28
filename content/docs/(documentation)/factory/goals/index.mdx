@@ -1,0 +1,71 @@
+---
+title: Overview
+heading: Goals
+description: Give a team of coding agents one goal. A lead agent splits the work, keeps the others on the same decisions and brings the work back as separate changes.
+---
+
+<Callout title="Not available to download yet">
+Rendip Factory is a desktop app in development. These pages describe the version we are testing now, so names and steps can still change. The [command line tool and the agent connections](/memory) are available today.
+</Callout>
+
+Some work is too big for one agent conversation: moving to another database, upgrading a library that half the code uses, fixing the same bug in thirty places. In the factory you give that work as a **goal**.
+
+## From goal to changes
+
+<Steps>
+<Step>
+
+### You write the goal
+
+What should be true at the end, and what you will check before you call it done.
+
+</Step>
+<Step>
+
+### The lead agent plans
+
+It reads the code, cuts the work into pieces and writes the plan. It is told not to change your project files itself.
+
+</Step>
+<Step>
+
+### You say go
+
+Until you do, no other agent starts.
+
+</Step>
+<Step>
+
+### Agents do the pieces
+
+Each one works in its own copy of the project, on its own branch.
+
+</Step>
+<Step>
+
+### You review and merge
+
+Each piece is a separate change. The agents are told never to merge.
+
+</Step>
+</Steps>
+
+## What you see
+
+<Screen name="running" height={600} alt="The goal page while three agents work." />
+
+- **The map** on the left: the lead agent, its pieces, and what each one is doing now.
+- **Done when** on the right: your checks, ticked as they are met.
+- **Decisions** below them: what was decided on the way, each with its reason.
+- **A notice** when two agents change the same file.
+
+## Goal or task
+
+| | Task | Goal |
+| --- | --- | --- |
+| Agents | One | A lead and several others |
+| Good for | A fix or a small feature | Work that touches many places |
+| Plan | The agent starts right away | You see it first, unless you turn that off |
+| Result | One change | One change per piece |
+
+If you can describe the work in two sentences and review it in one sitting, start a task.

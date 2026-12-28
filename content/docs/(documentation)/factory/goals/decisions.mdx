@@ -1,0 +1,32 @@
+---
+title: Decisions
+description: Every choice the agents make on the way, with its reason.
+---
+
+Agents make many small choices while they work. A week later the code shows what was chosen, not why. In a goal, each decision is written down with its reason while the work is going on.
+
+```md title=".rendip/goal.md"
+## Decisions
+- Sessions stay in Postgres. Why: Redis would be one more thing to run.
+- Old sessions are not copied over. Why: They expire within an hour.
+```
+
+The page shows this list next to the map.
+
+## Where they come from
+
+- The lead writes down what it decides while it plans.
+- Each agent ends its report with its own decisions, and the lead adds them.
+- What you decide in the conversation goes in as well.
+
+The lead gives each new agent the decisions that touch its piece.
+
+## When two decisions disagree
+
+The lead is told not to settle this itself. It asks you and names both decisions, and the goal moves to **On you**.
+
+## Where they are kept
+
+In `.rendip/goal.md`, inside the lead agent's copy of the project. The file is not committed.
+
+These decisions are not added to your [Rendip memory](/memory) yet. To keep one there, save it with [`rendip capture`](/cli#rendip-capture).

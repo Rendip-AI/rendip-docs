@@ -1,0 +1,24 @@
+---
+title: Agents in the same file
+description: See it while they work, not when you merge.
+---
+
+Agents in separate copies cannot see each other. Two of them can change the same file and both be right, and you find out when the second one does not merge.
+
+The factory compares the files each piece has changed. When a file shows up twice, the goal page says so and draws a line between the two pieces.
+
+<Screen name="running" height={600} alt="A notice: two agents are changing the same file, src/config.ts." />
+
+## What to do
+
+Select **Tell the lead**. The lead gets the file and the names of both pieces. It is asked to tell the agents about each other, decide which one goes first and write that down as a decision.
+
+A piece that was built on top of another one is not reported. It already has the other's work in it.
+
+You can also leave the notice alone. Two agents in one file are not always a problem.
+
+## How it is found
+
+From Git, by comparing the changed files of each piece. No language model is involved, so it costs no tokens.
+
+It works on whole files. It does not tell you whether the changes really collide, and it does not see two agents who change different files that depend on each other.

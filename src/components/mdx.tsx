@@ -1,6 +1,8 @@
 import defaultMdxComponents from 'fumadocs-ui/mdx';
 import { Step, Steps } from 'fumadocs-ui/components/steps';
 import { Card, Cards } from './cards';
+import { Products } from './products';
+import { Screen } from './screen';
 import { Tech, TechList, TechRow } from './tech-list';
 import type { MDXComponents } from 'mdx/types';
 
@@ -9,6 +11,8 @@ export function getMDXComponents(components?: MDXComponents) {
     ...defaultMdxComponents,
     Card,
     Cards,
+    Products,
+    Screen,
     Step,
     Steps,
     Tech,

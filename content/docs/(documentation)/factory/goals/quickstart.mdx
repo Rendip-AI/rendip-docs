@@ -1,0 +1,64 @@
+---
+description: Write a goal, read the plan and start the agents.
+title: Quickstart
+heading: Your first goal
+---
+
+<Callout title="Not available to download yet">
+Rendip Factory is a desktop app in development. These pages describe the version we are testing now, so names and steps can still change. The [command line tool and the agent connections](/memory) are available today.
+</Callout>
+
+You need a project folder with Git history and a Claude or Codex account. See [projects and agents](/factory/projects-and-agents).
+
+<Steps>
+<Step>
+
+### Write the goal
+
+Open **Goals** and answer two questions: what should be true at the end, and when it counts as done. Put one check on each line.
+
+```text title="What should be true at the end?"
+Move sessions from memory to Postgres, then remove the memory store
+```
+
+```text title="Done when"
+Sessions are read from Postgres
+Nothing in the code uses the memory store
+```
+
+Choose the project and the agent, then select **Start the goal**.
+
+</Step>
+<Step>
+
+### Read the plan
+
+The lead agent reads the code and writes its plan. When it is ready, the goal moves to **On you**.
+
+<Screen name="plan" height={560} alt="A goal that waits for approval. Four pieces are planned and none has started." />
+
+Is a piece missing, or a decision wrong? Write to the lead in the box at the bottom right. It changes the plan and waits again.
+
+</Step>
+<Step>
+
+### Say go
+
+Select **Go ahead**. The lead starts an agent for each piece that can run now. Pieces that depend on others wait.
+
+</Step>
+<Step>
+
+### Look at the pieces
+
+Select a piece to open its conversation with the changed files next to it.
+
+</Step>
+<Step>
+
+### Close the goal
+
+When the pieces are reviewed and merged, select **Close the goal**.
+
+</Step>
+</Steps>
