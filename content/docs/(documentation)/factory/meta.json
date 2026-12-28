@@ -1,0 +1,10 @@
+{
+  "title": "Rendip Factory",
+  "icon": "factory",
+  "defaultOpen": true,
+  "pages": [
+    "index",
+    "projects-and-agents",
+    "goals"
+  ]
+}

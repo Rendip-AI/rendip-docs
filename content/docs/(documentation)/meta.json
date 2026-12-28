@@ -1,18 +1,15 @@
 {
-  "title": "Memory",
+  "title": "Documentation",
   "root": true,
   "pages": [
-    "---Get started---",
-    "memory",
-    "quickstart",
+    "---Welcome---",
+    "index",
     "concepts",
-    "---Connect---",
-    "claude-code",
-    "codex",
-    "cursor",
-    "vs-code",
-    "gemini-cli",
-    "opencode",
-    "mcp-clients"
+    "---Products---",
+    "factory",
+    "(memory)",
+    "(walpole)",
+    "---Connect your agent---",
+    "...(connect)"
   ]
 }

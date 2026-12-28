@@ -1,0 +1,10 @@
+{
+  "title": "rendip-walpole",
+  "icon": "rendip",
+  "pages": [
+    "rendip-walpole",
+    "system-map",
+    "cli",
+    "configuration"
+  ]
+}

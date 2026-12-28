@@ -35,7 +35,7 @@ export default async function Page(props: Props) {
             {typeof page.data.icon === 'string' ? (
               <Icon name={page.data.icon} className="size-7 shrink-0" />
             ) : null}
-            {page.data.title}
+            {page.data.heading ?? page.data.title}
           </DocsTitle>
           <DocsDescription className="mb-0">{page.data.description}</DocsDescription>
           <div className="flex flex-row gap-2 items-center border-b pb-6">
@@ -63,7 +63,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   if (!page) notFound();
 
   return {
-    title: page.data.title,
+    title: page.data.heading ?? page.data.title,
     description: page.data.description,
     alternates: { canonical: page.url },
     openGraph: { images: getPageImageUrl(page).url },

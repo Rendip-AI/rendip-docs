@@ -1,0 +1,14 @@
+{
+  "title": "Goals",
+  "icon": "goal",
+  "defaultOpen": true,
+  "pages": [
+    "index",
+    "quickstart",
+    "writing-a-goal",
+    "lead-and-pieces",
+    "decisions",
+    "same-file",
+    "review"
+  ]
+}

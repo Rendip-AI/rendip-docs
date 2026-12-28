@@ -1,0 +1,12 @@
+{
+  "title": "Connect your agent",
+  "pages": [
+    "claude-code",
+    "codex",
+    "cursor",
+    "vs-code",
+    "gemini-cli",
+    "opencode",
+    "mcp-clients"
+  ]
+}
