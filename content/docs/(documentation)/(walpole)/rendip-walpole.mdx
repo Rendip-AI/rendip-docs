@@ -6,8 +6,8 @@ heading: Meet rendip-walpole
 
 Rendip is the product. rendip-walpole is its command line tool: it reads your repository, saves what you decide and finds it again later. You talk to it with the `rendip` command.
 
-<Callout title="The package is still called rendip">
-Version 0.1.0 is on PyPI as `rendip`, so install it with `pipx install rendip`. A later release will use the name `rendip-walpole`. The command stays `rendip`.
+<Callout title="The package was called rendip before">
+Install it with `pipx install rendip-walpole`. If you have the old `rendip` 0.1.0, run `pipx uninstall rendip` first. The command stays `rendip`.
 </Callout>
 
 ## What it does
@@ -42,6 +42,7 @@ Run `rendip` with no command to stay in a prompt and search by typing.
 | `rendip capture` | The text you wrote. |
 | `rendip recall` | The topic you asked about. |
 | `rendip digest` | The period you chose. |
+| `rendip harness connect` | Your request and the final answer, each time Claude Code finishes in that folder. They are not stored. Files and commands are not sent. |
 
 The commands that use your account also send your API key. At most once a day the tool asks PyPI for a newer version; you can [turn that off](/configuration#environment-variables).
 

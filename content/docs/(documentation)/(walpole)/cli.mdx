@@ -1,6 +1,6 @@
 ---
 title: Commands
-description: All commands in rendip 0.1.0.
+description: Commands in rendip-walpole 0.1.1.
 ---
 
 | Command | What it does | Account |
@@ -12,6 +12,7 @@ description: All commands in rendip 0.1.0.
 | [`rendip capture`](#rendip-capture) | Saves an idea or decision | Needed |
 | [`rendip recall`](#rendip-recall) | Summarizes what you have on a topic | Needed |
 | [`rendip digest`](#rendip-digest) | Statistics for a period | Needed |
+| [`rendip harness connect`](#rendip-harness-connect) | Checks Claude Code's answers against your harness | Needed |
 | [`rendip lang`](#rendip-lang) | Changes the language | Not needed |
 
 ## rendip map
@@ -69,13 +70,23 @@ rendip digest [--period week|month|3m|6m|12m]
 
 Prints statistics for the period as JSON. The default is `month`.
 
+## rendip harness connect
+
+```bash
+rendip harness connect [harness] [--path <folder>]
+```
+
+Pick one of your harnesses. Each time Claude Code finishes in this folder, its answer goes through the checks of that harness. If a check does not hold, the agent is sent back once with the reason. If everything holds, you see nothing.
+
+The check reads the answer, not your files, so it cannot tell whether the work was really done. Each check counts against your plan's token quota. Only `.claude/settings.local.json` in the folder changes. To stop, run `rendip harness disconnect`.
+
 ## rendip lang
 
 ```bash
 rendip lang [en|tr]
 ```
 
-Without a code it lists the available languages. The help text of the commands is in Turkish in this version, whichever language you choose.
+Without a code it lists the available languages.
 
 ## Interactive mode
 
