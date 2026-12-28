@@ -10,6 +10,7 @@ import {
 import { notFound } from 'next/navigation';
 import { Icon } from '@/components/icon';
 import { getMDXComponents } from '@/components/mdx';
+import { Welcome } from '@/components/welcome';
 import type { Metadata } from 'next';
 import { createRelativeLink } from 'fumadocs-ui/mdx';
 import { getPageImageUrl } from '@/lib/shared';
@@ -26,17 +27,23 @@ export default async function Page(props: Props) {
 
   return (
     <DocsPage toc={toc} full={page.data.full}>
-      <DocsTitle className="flex items-center gap-3 tracking-tight">
-        {typeof page.data.icon === 'string' ? (
-          <Icon name={page.data.icon} className="size-7 shrink-0" />
-        ) : null}
-        {page.data.title}
-      </DocsTitle>
-      <DocsDescription className="mb-0">{page.data.description}</DocsDescription>
-      <div className="flex flex-row gap-2 items-center border-b pb-6">
-        <MarkdownCopyButton markdownUrl={markdownUrl} />
-        <ViewOptionsPopover markdownUrl={markdownUrl} />
-      </div>
+      {page.url === '/' ? (
+        <Welcome description={page.data.description} />
+      ) : (
+        <>
+          <DocsTitle className="flex items-center gap-3 tracking-tight">
+            {typeof page.data.icon === 'string' ? (
+              <Icon name={page.data.icon} className="size-7 shrink-0" />
+            ) : null}
+            {page.data.title}
+          </DocsTitle>
+          <DocsDescription className="mb-0">{page.data.description}</DocsDescription>
+          <div className="flex flex-row gap-2 items-center border-b pb-6">
+            <MarkdownCopyButton markdownUrl={markdownUrl} />
+            <ViewOptionsPopover markdownUrl={markdownUrl} />
+          </div>
+        </>
+      )}
       <DocsBody>
         <MDX components={getMDXComponents({ a: createRelativeLink(source, page) })} />
       </DocsBody>

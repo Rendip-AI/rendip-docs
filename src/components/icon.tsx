@@ -21,6 +21,7 @@ import {
   Zap,
   type LucideIcon,
 } from 'lucide-react';
+import Image from 'next/image';
 import type { ComponentType, SVGProps } from 'react';
 import { brands, type Brand } from '@/lib/brands';
 import { OpenAILogo, VSCodeLogo } from './brand-logos';
@@ -55,8 +56,12 @@ const logos: Record<string, ComponentType<SVGProps<SVGSVGElement>>> = {
 
 const brandPaths: Record<string, Brand> = brands;
 
-/** A symbol (`map`) or a company logo (`redis`). An unknown name fails the build. */
+/** A symbol (`map`), the Rendip logo (`rendip`) or a company logo (`redis`). An unknown name fails the build. */
 export function Icon({ name, className }: { name: string; className?: string }) {
+  if (name === 'rendip') {
+    return <Image src="/logo.png" alt="" width={24} height={24} unoptimized className={className} />;
+  }
+
   const Symbol = symbols[name];
   if (Symbol) return <Symbol aria-hidden className={className} />;
 

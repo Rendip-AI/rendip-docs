@@ -1,0 +1,50 @@
+---
+title: Meet rendip-walpole
+description: The part of Rendip that runs on your machine, next to your code.
+icon: rendip
+---
+
+Rendip is the product. rendip-walpole is its command line tool: it reads your repository, saves what you decide and finds it again later. You talk to it with the `rendip` command.
+
+<Callout title="The package is still called rendip">
+Version 0.1.0 is on PyPI as `rendip`, so install it with `pipx install rendip`. A later release will use the name `rendip-walpole`. The command stays `rendip`.
+</Callout>
+
+## What it does
+
+<Cards>
+  <Card icon="map" title="Reads your repository" href="/system-map">Lists the services, data stores and endpoints, and shows what changed since last time.</Card>
+  <Card icon="captures" title="Saves your decisions" href="/cli#rendip-capture">You write one sentence. It is filed under the topic it belongs to.</Card>
+  <Card icon="recall" title="Finds them again" href="/cli#rendip-recall">Ask about a topic and get a summary of what you already have on it.</Card>
+  <Card icon="dashboard" title="Sums up a period" href="/cli#rendip-digest">Statistics on your topics and decisions for a week, a month or longer.</Card>
+</Cards>
+
+## A first session
+
+The first command needs no account. The others need `rendip login`.
+
+```bash
+cd your-repo
+rendip map
+
+rendip login
+rendip capture "We keep sessions in Postgres, Redis was one more thing to run"
+rendip recall "sessions"
+```
+
+Run `rendip` with no command to stay in a prompt and search by typing.
+
+## What leaves your machine
+
+| Command | Sent to Rendip |
+| --- | --- |
+| `rendip map` | Nothing. Your code is read locally and no language model is called. |
+| `rendip capture` | The text you wrote. |
+| `rendip recall` | The topic you asked about. |
+| `rendip digest` | The period you chose. |
+
+The commands that use your account also send your API key. At most once a day the tool asks PyPI for a newer version; you can [turn that off](/configuration#environment-variables).
+
+## You and your agent
+
+rendip-walpole is for you, in the terminal. Your coding agent reaches the same history through the [MCP server](/mcp-clients), so a decision you save with `rendip capture` is there when Claude Code or Cursor looks for it.
