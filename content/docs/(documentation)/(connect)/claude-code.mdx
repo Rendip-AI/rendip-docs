@@ -4,33 +4,35 @@ description: Let Claude Code search your Rendip history and save to it.
 icon: claude
 ---
 
+Install the plugin. It signs in through your browser, so there is no key to copy.
+
 <Steps>
 <Step>
 
-### Get an API key
+### Install the plugin
 
-Run `rendip login`. The key is saved in `~/.rendip/config.json` as `api_key`. It starts with `rdp_live_`.
+In Claude Code:
+
+```text
+/plugin marketplace add Rendip-AI/rendip-plugin
+/plugin install rendip@rendip
+```
+
+If you added Rendip before with an API key, remove that server first: `claude mcp remove rendip`.
 
 </Step>
 <Step>
 
-### Add the server
+### Sign in
 
-```bash
-export RENDIP_API_KEY="rdp_live_..."
-
-claude mcp add --transport http --scope user rendip https://api.rendip.app/mcp \
-  --header "Authorization: Bearer $RENDIP_API_KEY"
-```
-
-`--scope user` makes it available in all your projects. Claude Code stores the key in your own settings, not in the repository.
+Run `/mcp`, choose `rendip` and sign in. Your browser opens Rendip, where you allow the connection.
 
 </Step>
 <Step>
 
 ### Check it
 
-Run `/mcp` in Claude Code. `rendip` should be listed as connected. Then ask:
+Ask Claude Code:
 
 ```text
 Which decisions are still open in Rendip?
@@ -39,6 +41,17 @@ Which decisions are still open in Rendip?
 </Step>
 </Steps>
 
+The plugin adds two skills. Claude can use them by itself, or you can call them:
+
+| Skill | What it does |
+| --- | --- |
+| `/rendip:recall` | Looks up earlier decisions about what you are working on |
+| `/rendip:save` | Saves a decision with its reason, after you agree |
+
+The plugin has no hooks and runs nothing on your computer. The source is on [GitHub](https://github.com/Rendip-AI/rendip-plugin).
+
+To disconnect it, open Settings, Connections in Rendip.
+
 ## Things to ask
 
 - "What did I write about pricing in Rendip?"
@@ -46,7 +59,22 @@ Which decisions are still open in Rendip?
 - "Is there anything in Rendip that conflicts with this idea?"
 - "Save this decision to Rendip."
 
-Saving needs a key with [`full` scope](/api-reference/authentication#scopes).
+Your role decides what Claude Code can do: owners and admins can read and save, everyone else can only read.
+
+## With an API key instead
+
+Use this where no browser can open, for example on a server.
+
+Run `rendip login`. The key is saved in `~/.rendip/config.json` as `api_key`. It starts with `rdp_live_`. Then add the server:
+
+```bash
+export RENDIP_API_KEY="rdp_live_..."
+
+claude mcp add --transport http --scope user rendip https://api.rendip.app/mcp \
+  --header "Authorization: Bearer $RENDIP_API_KEY"
+```
+
+`--scope user` makes it available in all your projects. Claude Code stores the key in your own settings, not in the repository. Saving needs a key with [`full` scope](/api-reference/authentication#scopes).
 
 <Callout type="warn" title="Keys expire">
 A key from `rendip login` is valid for 90 days. When it expires, run `rendip logout` and `rendip login`, then remove the server with `claude mcp remove rendip` and add it again with the new key.
